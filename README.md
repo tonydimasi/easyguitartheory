@@ -1,11 +1,75 @@
-<div align="center">
+# EasyGuitarTheory
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+**Laboratorio interattivo di teoria musicale applicata alla chitarra e caso di studio di UX Engineering per la didattica complessa.**
 
-  <h1>Built with AI Studio</h2>
+EasyGuitarTheory nasce per trasformare lo studio della teoria musicale — spesso affrontato su manuali statici e slegati dallo strumento — in un'esperienza diretta, visiva e sonora direttamente nel browser. Ogni concetto teorico viene tradotto immediatamente in geometria sul manico, lettura sul pentagramma, ascolto fisico in tempo reale e verifica pratica.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+---
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Direzione UX & Ricerca Applicata
 
-</div>
+Il progetto è concepito, progettato e supervisionato da un **UX Engineer** come laboratorio di **studio avanzato della User Experience applicata a domini tecnici e ad alta densità cognitiva**.
+
+L'obiettivo progettuale non è semplicemente "mostrare nozioni", ma ridurre l'attrito tra **teoria astratta**, **percezione uditiva** e **memoria muscolare sullo strumento**:
+
+- **Architettura a Carico Cognitivo Controllato (Progressive Disclosure):** il percorso è scandito in 10 moduli atomici (`00`–`09`) con sotto-sezioni focalizzate. Le curiosità storiche, fisiche e acustiche non appesantiscono la lettura principale, ma vivono nei pop-up contestuali **UX Hints** (3 approfondimenti mirati per modulo, spesso corredati da esempi audio interattivi).
+- **Interazione Multimodale (Vista · Udito · Gesto):** ogni widget collega in tempo reale rappresentazione geometrica (`Fretboard` interattiva), notazione tradizionale (`StaffNotation` SVG e `CircleOfFifths`), tablatura dinamica (`TabPlayer`) e sintesi audio immediata.
+- **Ancoraggio al Repertorio Reale:** ogni modulo affianca alla teoria una sezione dedicata agli **Esempi Reali in Brani Famosi**, collegando formule astratte (tritono, modi diatonici, tempi dispari, armonici) a riferimenti musicali riconoscibili.
+- **Linguaggio Visivo "GT Retro" & Ergonomia Strumentale:** interfaccia ispirata alla strumentazione hardware anni '80 ad alto contrasto (`Midnight #1D1C1A`, `Stone/White #E9E6E0 / #F7F5F0`, `Signal Orange #F04B23`), tipografia tecnica (`Space Grotesk` + `IBM Plex Mono` con `tabular-nums` per evitare salti visivi su BPM, frequenze in Hz e timer) e set dedicato di **18 icone SVG** custom.
+- **Accessibilità & Flusso Rapido:** navigazione rapida con indice e ricerca globale istantanea (`Ctrl/Cmd + K`), stati `focus-visible` ad alto contrasto, controlli da tastiera, segnalibri e salvataggio automatico dei progressi in locale senza obbligo di registrazione.
+
+---
+
+## Finalità dell'Applicazione
+
+1. **Unificare teoria, orecchio e tastiera:** eliminare la separazione tra "leggere teoria" e "suonare la chitarra", rendendo ogni regola immediatamente sperimentabile su accordature standard e alternative (6, 7 e 8 corde).
+2. **Sviluppare consapevolezza auditiva (Ear Training integrato):** affiancare ai quiz visivi sul manico esercizi d'ascolto su intervalli, articolazioni espressive, scale, qualità accordali, modi con nota bordone (Drone) e metriche dispari.
+3. **Offrire uno studio progressivo dal livello base a quello avanzato:** accompagnare lo studente dalle prime note sulla tastiera fino a voicings jazz, scale alterate/simmetriche, poliritmia e serialismo dodecafonico.
+
+---
+
+## Struttura del Percorso (Moduli 00–09)
+
+| Modulo | Area | Contenuti e Strumenti Principali |
+| :--- | :--- | :--- |
+| **00** | **Allenatore del Manico** | Simulatore libero multi-strumento (Chitarra, Basso, Ukulele) con visualizzazione Note, Scale, Accordi e Quiz interattivi. |
+| **01** | **Il Manico e la Mappa delle Note** | Sistema cromatico a 12 semitoni, temperamento equabile, alterazioni, enarmonia, accordature (Standard, Drop D, E♭, DADGAD), chitarra traspositrice (8vb) ed esercizio *Listen Intensely*. |
+| **02** | **Geometria degli Intervalli & Ear Training** | Intervalli semplici e composti (0–21 semitoni), forme fisse sulla tastiera, compensazione della 2ª corda (Si) ed Ear Training melodico/armonico. |
+| **03** | **Notazione Musicale & Circolo delle Quinte** | Pentagramma dinamico in Chiave di Sol (8vb) e Chiave di Fa, armature di chiave (♯/♭) e Circolo delle Quinte sincronizzato con il manico. |
+| **04** | **Ritmo Base, TAB Studio & Armonici** | Metronomo Web Audio (4/4, 3/4, 6/8), costruttore di misure, TAB Player a 6/7/8 corde con articolazioni sintetizzate (`h`, `p`, `s`, `b`, `pb`, `vib`, `pm`, `nh`, `ah`) e fisica dei nodi armonici. |
+| **05** | **Scale Diatoniche, Pentatoniche & Blues** | Costruzione `T-T-S-T-T-T-S`, esploratore box **CAGED** vs **3NPS**, Pentatonica Maggiore/Minore e Blue Note (`♭5`). |
+| **06** | **Costruzione Accordi & Voicings** | Chord Spelling (triadi, quadriadi, estensioni `9`/`11`/`13`), forme CAGED, **Drop 2** e **Shell Voicings** con strum realistico dal vivo. |
+| **07** | **Il Sistema Modale Diatonico** | I 7 modi della scala maggiore (Ionico → Locrio), confronto Parallelo vs Relativo, isolamento della nota caratteristica con **Drone continuo** su tonica. |
+| **08** | **Modi Minori Alterati, Scale Esotiche & Simmetriche** | Minore Armonica (Frigia Dominante), Minore Melodica (Lidia Dominante, Superlocria/Alterata), Diminuite, Esatonale, Hirajoshi e Ungherese. |
+| **09** | **Ritmo Avanzato, Poliritmi & Dodecafonia** | Metri dispari (`5/4`, `7/8`, `11/8`), **Poliritmo Trainer** a due tracce indipendenti (`3:2`, `4:3`, `5:4`, `5:3`) e **Matrice Dodecafonica 12×12** (`P`, `R`, `I`, `RI`) proiettata sul manico. |
+
+---
+
+## Motore Audio e Architettura Tecnica
+
+L'applicazione funziona interamente lato client senza dipendenze da file audio esterni né backend obbligatori:
+
+- **Frontend:** React 19 + TypeScript + Vite 8 + Tailwind CSS v4 (con design token dedicati in `src/index.css`).
+- **Motore Audio (`src/audio/audioEngine.ts`):** sintesi fisica a corda pizzicata **Karplus-Strong** su **Web Audio API**, catena effetti (`WaveShaperNode` → `BiquadFilterNode` → `DynamicsCompressorNode` → `GainNode`) con 3 preset timbrici (`Acoustic`, `Clean`, `Crunch`), Drone continuo e scheduler ritmico ancorato a `AudioContext.currentTime`.
+- **Grafica & Visualizzazione:** componenti SVG nativi (`Fretboard`, `StaffNotation`, `CircleOfFifths`) e 18 icone vettoriali GT Retro in `public/assets/icons/`.
+- **Persistenza Locale:** salvataggio automatico in `localStorage` (`egt_state_v1`) per XP, moduli completati, statistiche dei quiz, segnalibri e preferenze audio/notazione.
+
+---
+
+## Avvio Locale
+
+Requisiti: **Node.js** (v18 o superiore) e **npm**.
+
+```bash
+# Installa le dipendenze
+npm install
+
+# Avvia il server di sviluppo (http://localhost:3000)
+npm run dev
+
+# Verifica i tipi TypeScript
+npm run lint
+
+# Compila la build di produzione in dist/
+npm run build
+```

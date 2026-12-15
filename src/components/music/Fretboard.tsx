@@ -1,0 +1,114 @@
+import React from 'react';
+import { audioEngine } from '../../audio/audioEngine';
+import { EN, GUITAR_TUNINGS, IT } from '../../data/theory';
+import { BoardBeam, FretHighlightMap } from '../../types/music';
+
+interface FretboardProps {
+  strings?: number[];
+  maxFret?: number;
+  highlights?: FretHighlightMap;
+  leftHanded?: boolean;
+  beam?: BoardBeam | null;
+  label?: string;
+  silentOnClick?: boolean;
+  onCellClick?: (stringIdx: number, fret: number, midi: number) => void;
+}
+
+export const Fretboard: React.FC<FretboardProps> = ({
+  strings = GUITAR_TUNINGS['Standard · E A D G B E'],
+  maxFret = 15,
+  highlights = {},
+  leftHanded = false,
+  beam = null,
+  label = 'Manico interattivo',
+  silentOnClick = false,
+  onCellClick,
+}) => {
+  const nStr = strings.length;
+  const height = nStr * 42;
+
+  const getBeamX = (f: number) => {
+    if (f === 0) return 64 + 28;
+    const fretW = (1000 - 64 - 56) / maxFret;
+    return 64 + 56 + (f - 0.5) * fretW;
+  };
+
+  return (
+    <div className="board-wrap" role="region" aria-label={label}>
+      <div className="board">
+        {strings.map((openMidi, s) => {
+          const wireThick = Math.min(3.4, 1.2 + (s / Math.max(1, nStr - 1)) * 1.8);
+          return (
+            <div key={s} className={`str${leftHanded ? ' mirror' : ''}`}>
+              <div className="lbl">
+                {EN[openMidi % 12]}
+                <small>{IT[openMidi % 12]}</small>
+              </div>
+              {Array.from({ length: maxFret + 1 }, (_, f) => {
+                const key = `${s}-${f}`;
+                const hl = highlights[key];
+                const midi = openMidi + f;
+                return (
+                  <button
+                    key={f}
+                    type="button"
+                    className={`cell${f === 0 ? ' open' : ''}`}
+                    aria-label={`Corda ${s + 1} (${EN[openMidi % 12]}), tasto ${f}`}
+                    onClick={() => {
+                      if (!silentOnClick) {
+                        audioEngine.playTone(midi, 0, 0.9);
+                      }
+                      onCellClick?.(s, f, midi);
+                    }}
+                  >
+                    <span className="wire" style={{ height: `${wireThick.toFixed(1)}px` }} />
+                    {hl && hl.txt !== undefined && <span className={`dot ${hl.cls}`}>{hl.txt}</span>}
+                  </button>
+                );
+              })}
+            </div>
+          );
+        })}
+
+        {beam && (
+          <svg
+            className="board-svg-overlay"
+            viewBox={`0 0 1000 ${height}`}
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <line
+              x1={getBeamX(beam.f1)}
+              y1={beam.s1 * 42 + 21}
+              x2={getBeamX(beam.f2)}
+              y2={beam.s2 * 42 + 21}
+              stroke="#F04B23"
+              strokeWidth="4"
+              strokeDasharray="7 5"
+            />
+            <circle cx={getBeamX(beam.f1)} cy={beam.s1 * 42 + 21} r="6" fill="#F04B23" />
+            <circle cx={getBeamX(beam.f2)} cy={beam.s2 * 42 + 21} r="6" fill="#27548A" />
+          </svg>
+        )}
+
+        <div className={`marks${leftHanded ? ' mirror' : ''}`}>
+          <div />
+          {Array.from({ length: maxFret + 1 }, (_, f) => (
+            <div key={`dot-${f}`} className="fn">
+              {[3, 5, 7, 9, 15, 17, 19, 21].includes(f) ? <i /> : f === 12 || f === 24 ? <><i /><i /></> : null}
+            </div>
+          ))}
+        </div>
+
+        <div className={`marks${leftHanded ? ' mirror' : ''}`}>
+          <div />
+          {Array.from({ length: maxFret + 1 }, (_, f) => (
+            <div key={`num-${f}`} className="fn tabular-nums">
+              {f}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
