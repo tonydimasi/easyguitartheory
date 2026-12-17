@@ -73,3 +73,35 @@ npm run lint
 # Compila la build di produzione in dist/
 npm run build
 ```
+
+---
+
+## Cronologia delle Modifiche
+
+Le voci sono in ordine dalla più recente alla più vecchia. Ogni voce riporta la data e il commit di riferimento.
+
+### 2026-12-17 · Pulizia del template e piccole correzioni
+
+- **Dipendenze:** rimossi i pacchetti non utilizzati dal codice (`@google/genai`, `express`, `dotenv`, `motion`, `lucide-react`, `tsx`, `@types/express`); il pacchetto è stato rinominato da `react-example` a `easyguitartheory` e lo script `clean` ora rimuove solo `dist/`.
+- **Residui di Google AI Studio:** eliminati `.env.example` (variabili `GEMINI_API_KEY` e `APP_URL` mai usate), `metadata.json` e l'immagine inutilizzata `public/assets/aistudio/image_86ef6f9e.png`.
+- **Configurazione Vite:** rimossi il plugin che copiava `src/assets` (cartella inesistente) e le opzioni `DISABLE_HMR` specifiche di AI Studio; `__dirname` sostituito con `import.meta.dirname`, eliminando l'avviso in fase di build.
+- **Documentazione:** `README_TEMP.md` spostato in [`docs/guida-studio-codice.md`](docs/guida-studio-codice.md).
+- **Modulo 09 · Matrice Dodecafonica:** i timer che evidenziano la serie durante l'ascolto vengono cancellati a ogni nuova riproduzione e quando si lascia il modulo, evitando evidenziazioni sovrapposte e aggiornamenti di stato su un componente smontato.
+- **Modulo 07 · Hint storico sui modi:** corretto il refuso "plasmase"; precisato che i nomi greci sono arrivati attraverso i teorici medievali e indicano scale diverse (il Frigio greco corrisponde all'incirca al nostro Dorico), con esempi di ethos tratti da Aristotele e Platone.
+
+### 2026-12-15 · Rimozione di esbuild (`adb8b19`)
+
+- Eliminata la dipendenza `esbuild`, non più necessaria con Vite 8.
+
+### 2026-12-15 · Prima versione dell'applicazione (`b0f04dc`)
+
+- Laboratorio interattivo GT Retro con React 19, TypeScript, Tailwind CSS v4 e Vite.
+- Moduli 00–09: Allenatore del manico, note, intervalli ed ear training, notazione e circolo delle quinte, ritmo e TAB Studio, scale, accordi e voicings, modi diatonici, scale esotiche e simmetriche, poliritmi e dodecafonia.
+- Componenti condivisi `Fretboard`, `StaffNotation`, `CircleOfFifths`, `TabPlayer`, `QuizRunner` e `SongHintsGrid`.
+- Motore audio Web Audio con sintesi Karplus-Strong, 3 preset timbrici, drone e scheduler ritmico.
+- Ricerca globale (`Ctrl/Cmd + K`), segnalibri, impostazioni e salvataggio dei progressi in `localStorage`.
+- Set di 18 icone SVG GT Retro.
+
+### 2026-12-15 · Creazione della repository (`7e58b84`)
+
+- Commit iniziale con il README di partenza.
