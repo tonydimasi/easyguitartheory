@@ -538,8 +538,8 @@ export const HINTS_MAP: Record<string, HintEntry> = {
     eyebrow: 'HINT 01 · MODULO 7 · STORIA',
     title: 'I Modi e l’Ethos delle Antiche Tribù Greche',
     paragraphs: [
-      'I nomi dei modi (Ionio, Dorico, Frigio, Lidio, Misolidio, Eolio, Locrio) derivano dalle antiche popolazioni della Grecia classica.',
-      'I greci ritenevano che ogni modo plasmase l’umore dell’ascoltatore (l’Ethos): per esempio il Frigio era considerato energico e passionale, mentre il Lidio appariva sognante e aperto.',
+      'I nomi dei modi (Ionio, Dorico, Frigio, Lidio, Misolidio, Eolio, Locrio) derivano dalle antiche popolazioni della Grecia classica, ma ci sono arrivati attraverso i teorici medievali, che li assegnarono a scale diverse da quelle greche: il Frigio greco, per esempio, corrisponde all’incirca al nostro Dorico.',
+      'I greci ritenevano che ogni modo plasmasse l’umore e il carattere dell’ascoltatore (l’Ethos): Aristotele considerava il Frigio eccitante e orgiastico, Platone giudicava i modi lidi molli e adatti ai banchetti. Le sensazioni che oggi associamo ai modi moderni (il Lidio sognante, il Frigio scuro) sono una convenzione molto più recente.',
     ],
   },
   m7h2: {

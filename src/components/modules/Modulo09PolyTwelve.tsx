@@ -135,6 +135,16 @@ export const Modulo09PolyTwelve: React.FC<Modulo09Props> = ({ onOpenHint }) => {
   const [selForm, setSelForm] = useState<'P' | 'R' | 'I' | 'RI'>('P');
   const [selIndex, setSelIndex] = useState<number>(0);
   const [playingRowIdx, setPlayingRowIdx] = useState<number>(-1);
+  // Timer dell'evidenziazione della serie: tenuti in un ref per poterli
+  // cancellare a una nuova riproduzione o quando il modulo viene smontato.
+  const rowTimersRef = useRef<number[]>([]);
+
+  const clearRowTimers = () => {
+    rowTimersRef.current.forEach((id) => window.clearTimeout(id));
+    rowTimersRef.current = [];
+  };
+
+  useEffect(() => clearRowTimers, []);
 
   const matrix = useMemo(() => {
     const inv0 = primeRow.map((pc) => (primeRow[0] - (pc - primeRow[0]) + 12) % 12);
@@ -173,12 +183,15 @@ export const Modulo09PolyTwelve: React.FC<Modulo09Props> = ({ onOpenHint }) => {
   }, [activeSequence, playingRowIdx, stdStrings]);
 
   const playTwelveRow = () => {
+    clearRowTimers();
     activeSequence.forEach((pc, idx) => {
       const when = idx * 0.24;
       audioEngine.playTone(48 + pc, when, 0.36);
-      window.setTimeout(() => setPlayingRowIdx(idx), when * 1000);
+      rowTimersRef.current.push(window.setTimeout(() => setPlayingRowIdx(idx), when * 1000));
     });
-    window.setTimeout(() => setPlayingRowIdx(-1), activeSequence.length * 240 + 100);
+    rowTimersRef.current.push(
+      window.setTimeout(() => setPlayingRowIdx(-1), activeSequence.length * 240 + 100)
+    );
   };
 
   const shuffleRow = () => {
