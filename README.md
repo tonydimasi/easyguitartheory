@@ -91,6 +91,9 @@ Le voci sono in ordine dalla più recente alla più vecchia. Ogni voce riporta l
 - **Fretboard**: zona della posizione evidenziata, anelli per la nota di partenza e per le note dell'accordo, stati "in trasparenza", "contorno" e "corda muta".
 - Tolto l'effetto al passaggio del mouse sulle caselle del manico, in tutta l'app.
 - Tolti basso e ukulele dall'Allenatore.
+- **Tipografia uniforme in tutta l'app**: Space Grotesk per testi, titoli, etichette, pulsanti e schede (niente più maiuscolo spaziato); IBM Plex Mono solo per i dati (note sul manico, numeri dei tasti, sigle, codici dei moduli, XP).
+- **Note sul manico**: la tonica resta arancio, le altre note diventano grigio scuro con testo chiaro (non più blu).
+- **Manico con l'estetica del prototipo**: piano unico color pietra, corde e tasti sottili, capotasto marcato, nessuna casella bianca.
 - Intestazione e menu: tolta la dicitura "GT · Documentazione tecnica · Applicazione allo strumento" e i testi riempitivi ("Percorso completo…").
 
 ### 2026-12-17 · Pulizia del template e piccole correzioni
