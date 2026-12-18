@@ -80,6 +80,19 @@ npm run build
 
 Le voci sono in ordine dalla più recente alla più vecchia. Ogni voce riporta la data e il commit di riferimento.
 
+### 2026-12-19 · Nuovo Allenatore del manico (posizioni tradizionali e CAGED)
+
+- **Allenatore (modulo 00) riscritto** sulle specifiche consolidate (`claude/allenatore-specifiche.md` nel progetto) e sul prototipo conservato in [`docs/prototipi/`](docs/prototipi/):
+  - **Quiz note**: tutte le corde o una sola, solo note naturali, suggerimento a tre livelli (riferimento sul manico, promemoria, risposta), note da ripassare che ripartono con il primo suggerimento.
+  - **Note**: una nota evidenziata su tutto il manico e, toccando una casella, nome, ottava reale, corda e tasto.
+  - **Scale** e **Accordi** mostrati una posizione alla volta. Sistema **Tradizionale** (predefinito: posizione = tasto dell'indice in numeri romani, un dito per tasto, scala dalla tonica più grave alla più acuta, I posizione aperta) oppure **CAGED** (cinque forme con la posizione accanto). Accordi maggiori, minori, 7, Maj7, m7, sus4, diminuiti e aumentati con le forme suonabili e la scala di contorno sfumata.
+  - Note scritte correttamente per tonalità (Mi♭ in Do minore, non Re♯) secondo la notazione scelta nelle impostazioni.
+- Nuovo modulo dati `src/data/positions.ts` con la logica delle posizioni, verificato su tutte le tonalità.
+- **Fretboard**: zona della posizione evidenziata, anelli per la nota di partenza e per le note dell'accordo, stati "in trasparenza", "contorno" e "corda muta".
+- Tolto l'effetto al passaggio del mouse sulle caselle del manico, in tutta l'app.
+- Tolti basso e ukulele dall'Allenatore.
+- Intestazione e menu: tolta la dicitura "GT · Documentazione tecnica · Applicazione allo strumento" e i testi riempitivi ("Percorso completo…").
+
 ### 2026-12-17 · Pulizia del template e piccole correzioni
 
 - **Dipendenze:** rimossi i pacchetti non utilizzati dal codice (`@google/genai`, `express`, `dotenv`, `motion`, `lucide-react`, `tsx`, `@types/express`); il pacchetto è stato rinominato da `react-example` a `easyguitartheory` e lo script `clean` ora rimuove solo `dist/`.

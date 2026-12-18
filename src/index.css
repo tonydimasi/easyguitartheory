@@ -747,10 +747,6 @@ table.gt-table tr.clickable:hover td {
   transition: background 120ms ease;
 }
 
-.cell:hover {
-  background: #EFECE5;
-}
-
 .cell.open {
   flex: 0 0 56px;
   border-right: 6px solid var(--midnight);
@@ -857,6 +853,49 @@ table.gt-table tr.clickable:hover td {
   border-radius: 50%;
   background: var(--silver);
   margin: 0 2px;
+}
+
+/* Zona della posizione e stati aggiuntivi dei pallini (Allenatore) */
+.cell.zone {
+  background: #FBE6DD;
+}
+
+.cell.open.zone {
+  background: #F3D9CD;
+}
+
+.dot.ghost {
+  background: var(--white);
+  color: var(--ink-muted);
+  border-color: var(--silver);
+  opacity: 0.45;
+}
+
+.dot.ctx {
+  background: var(--white);
+  color: var(--cobalt);
+  border: 1px solid var(--cobalt);
+  opacity: 0.8;
+}
+
+.dot.mute {
+  background: transparent;
+  border: 0;
+  color: var(--ink-muted);
+  font-size: 16px;
+}
+
+.dot.ring-start {
+  outline: 2px dashed var(--orange);
+  outline-offset: 3px;
+}
+
+.dot.ring-chord {
+  box-shadow: 0 0 0 3px var(--orange);
+}
+
+.dot.pulse {
+  box-shadow: 0 0 0 4px var(--midnight);
 }
 
 .board-svg-overlay {
