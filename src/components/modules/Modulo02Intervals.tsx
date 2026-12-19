@@ -5,6 +5,7 @@ import { BoardBeam, FretHighlightMap, QuizQuestion } from '../../types/music';
 import { Fretboard } from '../music/Fretboard';
 import { QuizRunner } from '../music/QuizRunner';
 import { SongHintsGrid } from '../music/SongHintsGrid';
+import { Lesson } from '../ui/Lesson';
 import { PixelIcon } from '../ui/PixelIcon';
 
 interface Modulo02Props {
@@ -132,6 +133,7 @@ export const Modulo02Intervals: React.FC<Modulo02Props> = ({ onOpenHint }) => {
           <h3 className="sec-title">Intervalli Melodici vs Armonici: Grado e Qualità</h3>
           <p className="sec-spec">Radice (Root) · Distanza Quantitativa + Qualità (P, M, m, A, d)</p>
         </div>
+        <Lesson id="m02-1" />
         <div className="panel">
           <div className="row">
             <span>Da</span>
@@ -186,6 +188,7 @@ export const Modulo02Intervals: React.FC<Modulo02Props> = ({ onOpenHint }) => {
           <h3 className="sec-title">Tabella Completa e Intervalli oltre l’Ottava (0–21 Semitoni)</h3>
           <p className="sec-spec">Clicca qualsiasi riga della tabella per ascoltare l’intervallo dal vivo</p>
         </div>
+        <Lesson id="m02-2" />
         <div className="table-wrap">
           <table className="gt-table">
             <thead>
@@ -230,6 +233,7 @@ export const Modulo02Intervals: React.FC<Modulo02Props> = ({ onOpenHint }) => {
           <h3 className="sec-title">Forme Fisse (Shapes) e lo Slittamento sulla Corda di Si (B)</h3>
           <p className="sec-spec">Accordatura per quarte (E-A-D-G) tranne la terza maggiore G→B (+1 tasto verso il ponte)</p>
         </div>
+        <Lesson id="m02-3" />
         <div className="panel">
           <div className="row" style={{ justifyContent: 'space-between' }}>
             <div className="row" style={{ margin: 0 }}>
@@ -288,6 +292,7 @@ export const Modulo02Intervals: React.FC<Modulo02Props> = ({ onOpenHint }) => {
           <p className="eyebrow">02.4 · UX HINTS & BRANI REALI</p>
           <h3 className="sec-title">Carattere dell’Intervallo, Rapporti Pitagorici e Brani di Riferimento</h3>
         </div>
+        <Lesson id="m02-4" />
         <div className="dev-grid">
           <button type="button" className="dev-card interactive" onClick={() => onOpenHint('m2h1')}>
             <p className="dev-eye">UX HINT 01 · PITAGORA</p>

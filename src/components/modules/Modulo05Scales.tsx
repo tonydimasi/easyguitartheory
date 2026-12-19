@@ -5,6 +5,7 @@ import { FretHighlightMap, QuizQuestion } from '../../types/music';
 import { Fretboard } from '../music/Fretboard';
 import { QuizRunner } from '../music/QuizRunner';
 import { SongHintsGrid } from '../music/SongHintsGrid';
+import { Lesson } from '../ui/Lesson';
 import { PixelIcon } from '../ui/PixelIcon';
 
 interface Modulo05Props {
@@ -106,14 +107,7 @@ export const Modulo05Scales: React.FC<Modulo05Props> = ({ onOpenHint }) => {
           <h3 className="sec-title">Costruzione T-T-S-T-T-T-S e Confronto con Pentatonica / Blues</h3>
           <p className="sec-spec">Scala Maggiore (7 note) → Pentatonica Maggiore (senza 4ª e 7ª) · Minore Naturale → Pentatonica Minore + ♭5 = Blues</p>
         </div>
-        <div className="prose">
-          <p>
-            Tutte le scale maggiori condividono la stessa sequenza fissa di <strong>Toni (T)</strong> e <strong>Semitoni (S)</strong>: <span className="mono-inline">T – T – S – T – T – T – S</span>. Rimuovendo il 4° e il 7° grado (le due note che creano il tritono) si ottiene la <strong>Pentatonica Maggiore</strong> (5 note prive di dissonanze).
-          </p>
-          <p>
-            Sul versante minore, la <strong>Pentatonica Minore</strong> (<span className="mono-inline">1 – ♭3 – 4 – 5 – ♭7</span>) è la colonna portante del rock/blues; aggiungendo la <strong>Blue Note (♭5)</strong> si crea la scala Blues a 6 note.
-          </p>
-        </div>
+        <Lesson id="m05-1" />
       </section>
 
       {/* 5.2 Interactive CAGED & 3NPS Explorer */}
@@ -123,6 +117,7 @@ export const Modulo05Scales: React.FC<Modulo05Props> = ({ onOpenHint }) => {
           <h3 className="sec-title">Esploratore Posizioni sul Manico (Box CAGED vs 3NPS)</h3>
           <p className="sec-spec">Tonica in arancio · Note della scala in blu · Blue Note (♭5) in ambra</p>
         </div>
+        <Lesson id="m05-2" />
         <div className="panel">
           <div className="row" style={{ justifyContent: 'space-between' }}>
             <div className="row" style={{ margin: 0 }}>

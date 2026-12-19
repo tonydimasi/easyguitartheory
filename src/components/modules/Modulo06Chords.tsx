@@ -5,6 +5,7 @@ import { FretHighlightMap, QuizQuestion } from '../../types/music';
 import { Fretboard } from '../music/Fretboard';
 import { QuizRunner } from '../music/QuizRunner';
 import { SongHintsGrid } from '../music/SongHintsGrid';
+import { Lesson } from '../ui/Lesson';
 import { PixelIcon } from '../ui/PixelIcon';
 
 interface Modulo06Props {
@@ -114,6 +115,7 @@ export const Modulo06Chords: React.FC<Modulo06Props> = ({ onOpenHint }) => {
           <h3 className="sec-title">Costruttore di Triadi, Quadriadi e Tensioni</h3>
           <p className="sec-spec">Seleziona fondamentale e qualità per vedere formule intervallari e note su tutta la tastiera</p>
         </div>
+        <Lesson id="m06-1" />
         <div className="panel">
           <div className="row" style={{ justifyContent: 'space-between' }}>
             <div className="row" style={{ margin: 0 }}>
@@ -182,6 +184,7 @@ export const Modulo06Chords: React.FC<Modulo06Props> = ({ onOpenHint }) => {
           <h3 className="sec-title">Diteggiature Reali Trasponibili lungo il Manico</h3>
           <p className="sec-spec">Confronta forme barre complete vs Shell Voicings essenziali e Drop 2 sulle corde acute</p>
         </div>
+        <Lesson id="m06-2" />
         <div className="panel">
           <div className="row" style={{ justifyContent: 'space-between' }}>
             <div className="row" style={{ margin: 0 }}>

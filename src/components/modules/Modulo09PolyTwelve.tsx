@@ -5,6 +5,7 @@ import { FretHighlightMap, QuizQuestion } from '../../types/music';
 import { Fretboard } from '../music/Fretboard';
 import { QuizRunner } from '../music/QuizRunner';
 import { SongHintsGrid } from '../music/SongHintsGrid';
+import { Lesson } from '../ui/Lesson';
 import { PixelIcon } from '../ui/PixelIcon';
 
 interface Modulo09Props {
@@ -261,6 +262,7 @@ export const Modulo09PolyTwelve: React.FC<Modulo09Props> = ({ onOpenHint }) => {
           <h3 className="sec-title">Tempi Dispari e Raggruppamenti Asimmetrici (5/4, 7/8, 11/8)</h3>
           <p className="sec-spec">Cellule binarie (2) e ternarie (3) · Gli accenti arancioni guidano l’appoggio ritmico</p>
         </div>
+        <Lesson id="m09-1" />
 
         <div className="panel">
           <div className="row" style={{ justifyContent: 'space-between' }}>
@@ -304,6 +306,7 @@ export const Modulo09PolyTwelve: React.FC<Modulo09Props> = ({ onOpenHint }) => {
           <h3 className="sec-title">Sovrapposizione Poliritmica Sincronizzata ({polyA} contro {polyB})</h3>
           <p className="sec-spec">Traccia A (arancio, acuta) vs Traccia B (blu, grave) sullo stesso ciclo temporale</p>
         </div>
+        <Lesson id="m09-2" />
 
         <div className="panel">
           <div className="row" style={{ justifyContent: 'space-between' }}>
@@ -379,6 +382,7 @@ export const Modulo09PolyTwelve: React.FC<Modulo09Props> = ({ onOpenHint }) => {
           <h3 className="sec-title">Serie Originale (P), Retrogrado (R), Inverso (I) e Retrogrado-Inverso (RI)</h3>
           <p className="sec-spec">Seleziona forma e indice per proiettare la serie sul manico e ascoltarla</p>
         </div>
+        <Lesson id="m09-3" />
 
         <div className="panel">
           <div className="row" style={{ justifyContent: 'space-between' }}>

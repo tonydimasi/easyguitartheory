@@ -80,6 +80,12 @@ npm run build
 
 Le voci sono in ordine dalla più recente alla più vecchia. Ogni voce riporta la data e il commit di riferimento.
 
+### 2026-12-19 · Testi di teoria nei moduli 01–09
+
+- Ogni sezione dei moduli 01–09 ha di nuovo la **spiegazione teorica completa**, presa dal Master Index (sezione "Spiegazione teorica") e dalla prosa del corpus v15, riscritta in modo più chiaro e messa subito sopra il widget che la mette in pratica.
+- Nuovi file: `src/data/lessons.ts` (i testi) e `src/components/ui/Lesson.tsx` (paragrafi, elenchi, formule, tabelle e riquadri).
+- Corrette alcune imprecisioni del testo di partenza: relativa minore di Do (La minore, non Sol/La), scala "zingara minore" (la formula indicata è la bizantina / doppia armonica), scala giapponese (la formula è la scala In, non Hirajoshi), regola delle forme sulla corda di Si.
+
 ### 2026-12-19 · Nuovo Allenatore del manico (posizioni tradizionali e CAGED)
 
 - **Allenatore (modulo 00) riscritto** sulle specifiche consolidate (`claude/allenatore-specifiche.md` nel progetto) e sul prototipo conservato in [`docs/prototipi/`](docs/prototipi/):

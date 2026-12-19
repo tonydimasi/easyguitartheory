@@ -7,6 +7,7 @@ import { Fretboard } from '../music/Fretboard';
 import { QuizRunner } from '../music/QuizRunner';
 import { SongHintsGrid } from '../music/SongHintsGrid';
 import { StaffNotation } from '../music/StaffNotation';
+import { Lesson } from '../ui/Lesson';
 import { PixelIcon } from '../ui/PixelIcon';
 
 interface Modulo03Props {
@@ -126,6 +127,7 @@ export const Modulo03Notation: React.FC<Modulo03Props> = ({ onOpenHint }) => {
           <h3 className="sec-title">Le 5 Linee, i 4 Spazi, Tagli Addizionali e Chiavi</h3>
           <p className="sec-spec">Chiave di Sol (8vb chitarra) · Chiave di Fa (basso) · Chiave neutra per percussioni</p>
         </div>
+        <Lesson id="m03-1" />
         <div className="panel">
           <div className="row" style={{ justifyContent: 'space-between' }}>
             <div className="row" style={{ margin: 0 }}>
@@ -188,6 +190,7 @@ export const Modulo03Notation: React.FC<Modulo03Props> = ({ onOpenHint }) => {
           <h3 className="sec-title">Ordine di Diesis e Bemolli sul Pentagramma</h3>
           <p className="sec-spec">Diesis: Fa–Do–Sol–Re–La–Mi–Si · Bemolli: Si–Mi–La–Re–Sol–Do–Fa</p>
         </div>
+        <Lesson id="m03-2" />
         <div className="panel">
           <div className="row" style={{ justifyContent: 'space-between' }}>
             <label className="ctrl-lbl tabular-nums">
@@ -219,6 +222,7 @@ export const Modulo03Notation: React.FC<Modulo03Props> = ({ onOpenHint }) => {
           <h3 className="sec-title">Mappa Circolare delle 12 Tonalità e Proiezione sul Manico</h3>
           <p className="sec-spec">Senso orario (+1 quinta = +1♯) · Senso antiorario (+1 quarta = +1♭) · Tonica arancio, Relativa Minore ambra</p>
         </div>
+        <Lesson id="m03-3" />
         <div className="panel">
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px', alignItems: 'center' }}>
             <div style={{ display: 'flex', justifyContent: 'center' }}>

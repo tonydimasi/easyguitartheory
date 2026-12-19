@@ -1437,3 +1437,49 @@ table.gt-table tr.clickable:hover td {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Testi di teoria dei moduli */
+.lesson {
+  max-width: 74ch;
+  margin-bottom: 18px;
+}
+
+.lesson .lesson-h {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--midnight);
+  margin: 20px 0 4px;
+}
+
+.lesson ol {
+  margin: 10px 0;
+  padding-left: 22px;
+}
+
+.lesson .lesson-formula {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  background: var(--stone);
+  border: 1px solid var(--grey);
+  border-radius: var(--r-sm);
+  padding: 10px 14px;
+}
+
+.lesson .table-wrap {
+  margin: 12px 0;
+}
+
+.lesson ul {
+  list-style: disc;
+  padding-left: 22px;
+}
+
+.lesson ol {
+  list-style: decimal;
+}
+
+.lesson li::marker {
+  color: var(--orange);
+}
