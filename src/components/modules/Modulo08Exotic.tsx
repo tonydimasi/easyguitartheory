@@ -5,6 +5,7 @@ import { FretHighlightMap, QuizQuestion } from '../../types/music';
 import { Fretboard } from '../music/Fretboard';
 import { QuizRunner } from '../music/QuizRunner';
 import { SongHintsGrid } from '../music/SongHintsGrid';
+import { Lesson } from '../ui/Lesson';
 import { PixelIcon } from '../ui/PixelIcon';
 
 interface Modulo08Props {
@@ -98,8 +99,9 @@ export const Modulo08Exotic: React.FC<Modulo08Props> = ({ onOpenHint }) => {
         <div className="sec-head">
           <p className="eyebrow">08.1 · ESPLORATORE SCALE AVANZATE</p>
           <h3 className="sec-title">Minore Armonica, Minore Melodica, Simmetriche ed Esotiche</h3>
-          <p className="sec-spec">Tonica in arancio · Gradi alterati (♭/♯) in ambra · Accordo target suggerito per il fraseggio</p>
+          <p className="sec-spec">Tonica in arancio · Gradi alterati (♭/♯) con l’anello arancio · Accordo target suggerito per il fraseggio</p>
         </div>
+        <Lesson id="m08-1" />
 
         <div className="panel">
           <div className="row" style={{ justifyContent: 'space-between' }}>
@@ -164,6 +166,7 @@ export const Modulo08Exotic: React.FC<Modulo08Props> = ({ onOpenHint }) => {
           <p className="eyebrow">08.2 · MAPPA RAPIDA ACCORDO → SCALA</p>
           <h3 className="sec-title">Quale Scala Usare su Accordi Alterati ed Estesi</h3>
         </div>
+        <Lesson id="m08-2" />
         <div className="table-wrap">
           <table className="gt-table">
             <thead>

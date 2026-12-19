@@ -25,8 +25,11 @@ export type TonePreset = 'acoustic' | 'clean' | 'crunch';
 export type NotationMode = 'EN' | 'IT';
 
 export interface FretHighlight {
-  cls: 'root' | 'in' | 'lite' | 'amber' | 'ask' | 'hit' | 'miss';
+  // ghost = nota fuori posizione in trasparenza · ctx = scala di contorno · mute = corda da non suonare
+  cls: 'root' | 'in' | 'lite' | 'amber' | 'ask' | 'hit' | 'miss' | 'ghost' | 'ctx' | 'mute';
   txt: string;
+  ring?: 'start' | 'chord'; // start = nota di partenza (tratteggio) · chord = nota dell'accordo
+  pulse?: boolean;          // nota che sta suonando
 }
 
 export type FretHighlightMap = Record<string, FretHighlight>;

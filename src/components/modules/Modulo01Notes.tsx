@@ -5,6 +5,7 @@ import { FretHighlightMap, QuizQuestion } from '../../types/music';
 import { Fretboard } from '../music/Fretboard';
 import { QuizRunner } from '../music/QuizRunner';
 import { SongHintsGrid } from '../music/SongHintsGrid';
+import { Lesson } from '../ui/Lesson';
 import { PixelIcon } from '../ui/PixelIcon';
 
 interface Modulo01Props {
@@ -153,14 +154,7 @@ export const Modulo01Notes: React.FC<Modulo01Props> = ({ onOpenHint }) => {
           <h3 className="sec-title">Il Temperamento Equabile, i 12 Semitoni e la Griglia</h3>
           <p className="sec-spec">1 tasto = 1 semitono · 2 tasti = 1 tono · rapporto costante 2^(1/12) ≈ 1,05946 · 12° tasto = ottava</p>
         </div>
-        <div className="prose">
-          <p>
-            Nella musica occidentale convenzionale l’ottava è divisa in <strong>12 note equamente distanziate</strong> che formano la <strong>scala cromatica</strong>. Sulla chitarra, la distanza fisica di un tasto corrisponde esattamente a <strong>1 semitono</strong>, mentre due tasti equivalgono a un <strong>tono intero</strong>.
-          </p>
-          <p>
-            Il sistema moderno si chiama <strong>temperamento equabile</strong>: il rapporto di frequenza tra qualsiasi tasto e il successivo è costante (<span className="mono-inline">¹²√2 ≈ 1,05946</span>). Al 12° tasto la corda vibra esattamente a frequenza doppia rispetto alla corda a vuoto, chiudendo l’ottava.
-          </p>
-        </div>
+        <Lesson id="m01-1" />
 
         <div className="panel">
           <div className="row" style={{ justifyContent: 'space-between' }}>
@@ -196,14 +190,7 @@ export const Modulo01Notes: React.FC<Modulo01Props> = ({ onOpenHint }) => {
           <h3 className="sec-title">Le 7 Naturali, i 5 Simboli di Alterazione e il Salto Mi–Fa / Si–Do</h3>
           <p className="sec-spec">A-B-C-D-E-F-G · ♯ (+1 st) · ♭ (−1 st) · ♮ (annulla) · × (+2 st) · ♭♭ (−2 st)</p>
         </div>
-        <div className="prose">
-          <p>
-            Le sette note fondamentali senza alterazioni si chiamano <strong>note naturali</strong>: <span className="mono-inline">Do Re Mi Fa Sol La Si</span> (notazione anglosassone: <span className="mono-inline">C D E F G A B</span>).
-          </p>
-          <p>
-            Quasi tutte le note naturali adiacenti distano 2 semitoni (1 tono), tranne due coppie naturali separate da un solo semitono: <strong>Mi–Fa (E–F)</strong> e <strong>Si–Do (B–C)</strong>.
-          </p>
-        </div>
+        <Lesson id="m01-2" />
         <div className="panel">
           <div className="row">
             {NATS.map(([it, en, pc]) => (
@@ -234,6 +221,7 @@ export const Modulo01Notes: React.FC<Modulo01Props> = ({ onOpenHint }) => {
           <h3 className="sec-title">Due Nomi, Stesso Tasto</h3>
           <p className="sec-spec">Do♯ ≡ Re♭ · Fa♯ ≡ Sol♭ · La♯ ≡ Si♭</p>
         </div>
+        <Lesson id="m01-3" />
         <div className="panel">
           <div className="row">
             {[1, 3, 6, 8, 10].map((pc) => (
@@ -263,6 +251,7 @@ export const Modulo01Notes: React.FC<Modulo01Props> = ({ onOpenHint }) => {
           <h3 className="sec-title">Chitarra Traspositrice & Ascolto Profondo</h3>
           <p className="sec-spec">C4 scritto = C3 reale (130,8 Hz) · Listen Intensely · Ascolto Profondo</p>
         </div>
+        <Lesson id="m01-4" />
         <div className="panel">
           <div className="row">
             <button type="button" className="btn-sec" onClick={() => audioEngine.playTone(60, 0, 0.8)}>
