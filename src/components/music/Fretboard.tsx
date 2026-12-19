@@ -13,6 +13,8 @@ interface FretboardProps {
   silentOnClick?: boolean;
   /** Tasti (da, a) da evidenziare come zona della posizione */
   zone?: [number, number] | null;
+  /** Barré: tasto e corde coperte (indici, 0 = 1ª corda) */
+  barre?: { fret: number; from: number; to: number } | null;
   onCellClick?: (stringIdx: number, fret: number, midi: number) => void;
 }
 
@@ -25,6 +27,7 @@ export const Fretboard: React.FC<FretboardProps> = ({
   label = 'Manico interattivo',
   silentOnClick = false,
   zone = null,
+  barre = null,
   onCellClick,
 }) => {
   const nStr = strings.length;
@@ -55,7 +58,11 @@ export const Fretboard: React.FC<FretboardProps> = ({
                   <button
                     key={f}
                     type="button"
-                    className={`cell${f === 0 ? ' open' : ''}${zone && f >= zone[0] && f <= zone[1] ? ' zone' : ''}`}
+                    className={`cell${f === 0 ? ' open' : ''}${zone && f >= zone[0] && f <= zone[1] ? ' zone' : ''}${
+                      barre && f === barre.fret && s >= barre.from && s <= barre.to
+                        ? ` barre${s === barre.from ? ' barre-top' : ''}${s === barre.to ? ' barre-bottom' : ''}`
+                        : ''
+                    }`}
                     aria-label={`Corda ${s + 1} (${EN[openMidi % 12]}), tasto ${f}`}
                     onClick={() => {
                       if (!silentOnClick) {

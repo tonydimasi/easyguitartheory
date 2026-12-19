@@ -82,6 +82,52 @@ export interface Position {
   open: boolean;    // usa corde a vuoto
   shape?: string;   // forma CAGED (C, A, G, E, D)
   muted?: number[]; // corde da non suonare (accordi)
+  barre?: Barre | null;             // barré dell'indice (accordi)
+  fingers?: Record<string, number>; // dito per ogni nota premuta, chiave "corda-tasto" (accordi)
+}
+
+export interface Barre {
+  fret: number;
+  from: number; // corda più acuta coperta (indice 0 = 1ª)
+  to: number;   // corda più grave coperta
+}
+
+// Barré: il tasto più basso premuto compare su almeno due corde e tutte le corde in mezzo
+// sono suonate allo stesso tasto o più su (nessuna corda a vuoto o muta in mezzo).
+function findBarre(notes: PosNote[], muted: number[]): Barre | null {
+  const fretted = notes.filter((n) => n.f > 0);
+  if (!fretted.length) return null;
+  const fmin = Math.min(...fretted.map((n) => n.f));
+  const onMin = fretted.filter((n) => n.f === fmin).map((n) => n.s);
+  if (onMin.length < 2) return null;
+  const from = Math.min(...onMin), to = Math.max(...onMin);
+  for (let s = from; s <= to; s++) {
+    const n = notes.find((x) => x.s === s);
+    if (!n || muted.includes(s) || n.f < fmin) return null;
+  }
+  return { fret: fmin, from, to };
+}
+
+// Diteggiatura: l'indice prende il barré, se c'è; le altre note ricevono le dita in ordine di tasto
+// (a parità di tasto dalla corda più grave). Se le dita non bastano, le note allo stesso tasto
+// prendono lo stesso dito (piccolo barré, come nella forma di La).
+function findFingers(notes: PosNote[], barre: Barre | null): Record<string, number> {
+  const out: Record<string, number> = {};
+  const key = (n: PosNote) => `${n.s}-${n.f}`;
+  const fretted = notes.filter((n) => n.f > 0);
+  if (barre) fretted.filter((n) => n.f === barre.fret).forEach((n) => { out[key(n)] = 1; });
+  const first = barre ? 2 : 1;
+  const rest = fretted.filter((n) => out[key(n)] === undefined).sort((a, b) => a.f - b.f || b.s - a.s);
+  if (rest.length <= 5 - first) {
+    rest.forEach((n, i) => { out[key(n)] = first + i; });
+    return out;
+  }
+  let finger = first - 1;
+  [...new Set(rest.map((n) => n.f))].forEach((f) => {
+    finger = Math.min(4, finger + 1);
+    rest.filter((n) => n.f === f).forEach((n) => { out[key(n)] = finger; });
+  });
+  return out;
 }
 
 // Percorre la scala in posizione p: un dito per tasto (p..p+3), al massimo un tasto di estensione.
@@ -202,7 +248,11 @@ export function chordShapes(rootPc: number, type: string): Position[] {
     const frets = notes.map((n) => n.f);
     const fretted = frets.filter((f) => f > 0);
     const open = frets.includes(0);
-    out.push({ p: open ? 1 : Math.min(...fretted), notes, lo: Math.min(...frets), hi: Math.max(...frets), open, shape: name, muted });
+    const barre = findBarre(notes, muted);
+    out.push({
+      p: open ? 1 : Math.min(...fretted), notes, lo: Math.min(...frets), hi: Math.max(...frets), open, shape: name, muted,
+      barre, fingers: findFingers(notes, barre),
+    });
   }
   return out.sort((a, b) => a.lo - b.lo);
 }

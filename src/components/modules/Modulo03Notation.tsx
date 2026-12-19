@@ -220,7 +220,7 @@ export const Modulo03Notation: React.FC<Modulo03Props> = ({ onOpenHint }) => {
         <div className="sec-head">
           <p className="eyebrow">03.3 · CIRCOLO DELLE QUINTE SINCRONIZZATO</p>
           <h3 className="sec-title">Mappa Circolare delle 12 Tonalità e Proiezione sul Manico</h3>
-          <p className="sec-spec">Senso orario (+1 quinta = +1♯) · Senso antiorario (+1 quarta = +1♭) · Tonica arancio, Relativa Minore ambra</p>
+          <p className="sec-spec">Senso orario (+1 quinta = +1♯) · Senso antiorario (+1 quarta = +1♭) · Tonica in arancio · tonica della relativa minore grigia con l’anello arancio</p>
         </div>
         <Lesson id="m03-3" />
         <div className="panel">

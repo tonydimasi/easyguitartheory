@@ -115,7 +115,7 @@ export const Modulo05Scales: React.FC<Modulo05Props> = ({ onOpenHint }) => {
         <div className="sec-head">
           <p className="eyebrow">05.2 · SISTEMA CAGED & 3-NOTES-PER-STRING</p>
           <h3 className="sec-title">Esploratore Posizioni sul Manico (Box CAGED vs 3NPS)</h3>
-          <p className="sec-spec">Tonica in arancio · Note della scala in blu · Blue Note (♭5) in ambra</p>
+          <p className="sec-spec">Tonica in arancio · Altre note della scala in grigio · Blue Note (♭5) con l’anello arancio</p>
         </div>
         <Lesson id="m05-2" />
         <div className="panel">

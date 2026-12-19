@@ -791,9 +791,10 @@ table.gt-table tr.clickable:hover td {
 }
 
 .dot.amber {
-  background: var(--amber);
+  background: var(--note);
   color: var(--white);
-  border-color: var(--amber);
+  border-color: var(--note);
+  box-shadow: 0 0 0 3px var(--orange);
 }
 
 .dot.ask {
@@ -1482,4 +1483,57 @@ table.gt-table tr.clickable:hover td {
 
 .lesson li::marker {
   color: var(--orange);
+}
+
+/* Barré: una barra verticale dietro i pallini, dalla prima all'ultima corda coperta dall'indice */
+.cell.barre::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 16px;
+  transform: translateX(-50%);
+  background: var(--note);
+  z-index: 1;
+}
+
+.cell.barre-top::before {
+  top: 50%;
+}
+
+.cell.barre-bottom::before {
+  bottom: 50%;
+}
+
+.cell.barre-top.barre-bottom::before {
+  display: none;
+}
+
+/* Nota "speciale" (caratteristica del modo, alterata, eccezione): grigia con anello arancio */
+
+/* Legenda degli accordi nell'Allenatore */
+.legend-dot {
+  display: inline-flex;
+  min-width: 22px;
+  height: 22px;
+  font-size: 11px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.legend-barre {
+  display: inline-block;
+  width: 10px;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--note);
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.legend-x {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  margin-right: 4px;
 }

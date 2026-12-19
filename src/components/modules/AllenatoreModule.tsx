@@ -135,6 +135,9 @@ export const AllenatoreModule: React.FC = () => {
   const [posIdx, setPosIdx] = useState(0);
   const [showDegrees, setShowDegrees] = useState(false);
   const [showRest, setShowRest] = useState(false);
+  // Negli accordi: cosa scrivere sui pallini (dita di default) e se mostrare la scala intorno.
+  const [chordLabel, setChordLabel] = useState<'finger' | 'note' | 'deg'>('finger');
+  const [showCtx, setShowCtx] = useState(false);
   const [pulseKey, setPulseKey] = useState<string | null>(null);
   const timers = useRef<number[]>([]);
 
@@ -182,7 +185,7 @@ export const AllenatoreModule: React.FC = () => {
       return hl;
     }
     if (!sel) return hl;
-    const label = (n: { name: string; deg: string }) => (showDegrees ? n.deg : n.name);
+    const label = (n: { name: string; deg: string }) => ((tab === 'chord' ? chordLabel === 'deg' : showDegrees) ? n.deg : n.name);
     if (tab === 'scale') {
       const names = spelledMap(SCALE_DEFS[scaleName], root);
       if (showRest) {
@@ -216,12 +219,13 @@ export const AllenatoreModule: React.FC = () => {
         }
       });
     }
-    if (ch.ctx) {
+    if (ch.ctx && showCtx) {
       const ctxNames = spelledMap(contextScale(ch.ctx), root);
       for (let s = 0; s < 6; s++) {
         for (let f = Math.max(0, sel.lo - 1); f <= Math.min(MAX_POS_FRET, sel.hi + 1); f++) {
           const pc = (STD_TUNING[s] + f) % 12;
-          if (ctxNames[pc] && !chordNames[pc]) hl[`${s}-${f}`] = { cls: 'ctx', txt: label(ctxNames[pc]) };
+          const onBarre = sel.barre && f === sel.barre.fret && s >= sel.barre.from && s <= sel.barre.to;
+          if (ctxNames[pc] && !chordNames[pc] && !onBarre) hl[`${s}-${f}`] = { cls: 'ctx', txt: label(ctxNames[pc]) };
         }
       }
     }
@@ -229,11 +233,13 @@ export const AllenatoreModule: React.FC = () => {
     sel.notes.forEach((n) => {
       const info = chordNames[n.m % 12];
       const key = `${n.s}-${n.f}`;
-      hl[key] = { cls: info.i === 0 ? 'root' : 'in', txt: label(info), pulse: pulseKey === key };
+      const txt =
+        chordLabel === 'finger' ? (n.f === 0 ? '0' : String(sel.fingers?.[key] ?? '')) : chordLabel === 'deg' ? info.deg : info.name;
+      hl[key] = { cls: info.i === 0 ? 'root' : 'in', txt, pulse: pulseKey === key };
     });
     return hl;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tab, target, answer, strings, notePc, picked, sel, showDegrees, showRest, scaleName, chordName, root, lang, pulseKey]);
+  }, [tab, target, answer, strings, notePc, picked, sel, showDegrees, showRest, showCtx, chordLabel, scaleName, chordName, root, lang, pulseKey]);
 
   const zone: [number, number] | null =
     sel && usesStandard ? (tab === 'chord' ? [Math.max(0, sel.lo - 1), sel.hi + 1] : [sel.lo, sel.hi]) : null;
@@ -316,9 +322,9 @@ export const AllenatoreModule: React.FC = () => {
           {names[root].name} {chordName}
         </strong>
         , {positionLabel(sel)}, forma di {shapeName(sel.shape)}: {tones}. Tasti {sel.lo}–{sel.hi}.{' '}
-        {ch.ctx
-          ? `Intorno, in bianco, la scala ${CONTEXT_LABEL[ch.ctx]} nella stessa porzione di manico.`
-          : 'Per questo accordo non c’è una scala di contorno.'}
+        {ch.ctx && showCtx
+          ? `I pallini bianchi sono la scala ${CONTEXT_LABEL[ch.ctx]} intorno all’accordo: non fanno parte della presa, servono per melodie e assoli.`
+          : ''}
       </>
     );
   };
@@ -496,9 +502,30 @@ export const AllenatoreModule: React.FC = () => {
                     ))}
                   </select>
                 </label>
-                <button type="button" className={`btn-sec${showDegrees ? ' on' : ''}`} aria-pressed={showDegrees} onClick={() => setShowDegrees(!showDegrees)}>
-                  <span>Gradi: {showDegrees ? 'ON' : 'OFF'}</span>
-                </button>
+                {tab === 'scale' ? (
+                  <button type="button" className={`btn-sec${showDegrees ? ' on' : ''}`} aria-pressed={showDegrees} onClick={() => setShowDegrees(!showDegrees)}>
+                    <span>Gradi: {showDegrees ? 'ON' : 'OFF'}</span>
+                  </button>
+                ) : (
+                  <div className="row" style={{ margin: 0, gap: 4 }} role="group" aria-label="Sui pallini">
+                    {(
+                      [
+                        ['finger', 'Dita'],
+                        ['note', 'Note'],
+                        ['deg', 'Gradi'],
+                      ] as ['finger' | 'note' | 'deg', string][]
+                    ).map(([k, l]) => (
+                      <button key={k} type="button" className={`btn-sec${chordLabel === k ? ' on' : ''}`} aria-pressed={chordLabel === k} onClick={() => setChordLabel(k)}>
+                        {l}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {tab === 'chord' && CHORD_DEFS[chordName].ctx && (
+                  <button type="button" className={`btn-sec${showCtx ? ' on' : ''}`} aria-pressed={showCtx} onClick={() => setShowCtx(!showCtx)}>
+                    <span>Scala intorno: {showCtx ? 'ON' : 'OFF'}</span>
+                  </button>
+                )}
                 <button type="button" className={`btn-sec${showRest ? ' on' : ''}`} aria-pressed={showRest} onClick={() => setShowRest(!showRest)}>
                   <span>Resto del manico: {showRest ? 'ON' : 'OFF'}</span>
                 </button>
@@ -545,6 +572,7 @@ export const AllenatoreModule: React.FC = () => {
             highlights={highlights}
             leftHanded={leftHanded}
             zone={zone}
+            barre={tab === 'chord' && sel ? sel.barre ?? null : null}
             label="Manico Allenatore"
             onCellClick={(s, f) => {
               if (tab === 'notes') setPicked({ s, f });
@@ -625,6 +653,40 @@ export const AllenatoreModule: React.FC = () => {
           ) : (
             <div className="card">
               <p style={{ margin: 0 }}>{infoText()}</p>
+              {tab === 'chord' && sel && (
+                <>
+                  <p className="sec-spec" style={{ marginTop: 10 }}>
+                    Come si suona, dalla 6ª alla 1ª corda
+                    {sel.barre
+                      ? ` · barré: l’indice (1) preme tutte le corde dalla ${STR_NAME[sel.barre.to]} alla ${STR_NAME[sel.barre.from]} al ${sel.barre.fret}° tasto`
+                      : ''}
+                  </p>
+                  <div className="row" style={{ marginTop: 4 }}>
+                    {[5, 4, 3, 2, 1, 0].map((s) => {
+                      const n = sel.notes.find((x) => x.s === s);
+                      const txt = !n
+                        ? 'non suonare'
+                        : n.f === 0
+                          ? 'a vuoto'
+                          : `tasto ${n.f} · dito ${sel.fingers?.[`${n.s}-${n.f}`] ?? ''}`;
+                      return (
+                        <span key={s} className="mono-inline">
+                          {STR_NAME[s]}: {txt}
+                        </span>
+                      );
+                    })}
+                  </div>
+                  <div className="row" style={{ marginTop: 4, gap: 14 }}>
+                    <span className="sec-spec"><span className="dot root legend-dot">1</span> tonica</span>
+                    <span className="sec-spec"><span className="dot in legend-dot">2</span> altre note dell’accordo</span>
+                    {sel.barre && <span className="sec-spec"><span className="legend-barre" /> barré dell’indice</span>}
+                    <span className="sec-spec"><span className="legend-x">×</span> corda da non suonare</span>
+                    <span className="sec-spec"><span className="dot in legend-dot">0</span> corda a vuoto</span>
+                    {showCtx && <span className="sec-spec"><span className="dot ctx legend-dot"> </span> scala intorno (non si suona)</span>}
+                    <span className="sec-spec">Numeri sui pallini = dita: 1 indice, 2 medio, 3 anulare, 4 mignolo</span>
+                  </div>
+                </>
+              )}
               <div className="row" style={{ marginBottom: 0 }}>
                 {tab === 'notes' ? (
                   <button

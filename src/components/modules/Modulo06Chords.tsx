@@ -31,7 +31,7 @@ export const Modulo06Chords: React.FC<Modulo06Props> = ({ onOpenHint }) => {
       for (let f = 0; f <= 12; f++) {
         const pc = (stdStrings[s] + f) % 12;
         if (set.has(pc)) {
-          hl[`${s}-${f}`] = { cls: pc === rootPc ? 'root' : 'amber', txt: EN[pc] };
+          hl[`${s}-${f}`] = { cls: pc === rootPc ? 'root' : 'in', txt: EN[pc] };
         }
       }
     }

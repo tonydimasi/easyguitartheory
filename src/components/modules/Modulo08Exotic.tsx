@@ -99,7 +99,7 @@ export const Modulo08Exotic: React.FC<Modulo08Props> = ({ onOpenHint }) => {
         <div className="sec-head">
           <p className="eyebrow">08.1 · ESPLORATORE SCALE AVANZATE</p>
           <h3 className="sec-title">Minore Armonica, Minore Melodica, Simmetriche ed Esotiche</h3>
-          <p className="sec-spec">Tonica in arancio · Gradi alterati (♭/♯) in ambra · Accordo target suggerito per il fraseggio</p>
+          <p className="sec-spec">Tonica in arancio · Gradi alterati (♭/♯) con l’anello arancio · Accordo target suggerito per il fraseggio</p>
         </div>
         <Lesson id="m08-1" />
 

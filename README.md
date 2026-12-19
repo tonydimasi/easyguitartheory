@@ -80,6 +80,12 @@ npm run build
 
 Le voci sono in ordine dalla più recente alla più vecchia. Ogni voce riporta la data e il commit di riferimento.
 
+### 2026-12-19 · Accordi suonabili e manici coerenti in tutta l'app
+
+- **Allenatore · Accordi**: la **barra del barré** sul manico, i **numeri delle dita** sui pallini (selettore Dita / Note / Gradi, Dita predefinito), la riga "Come si suona" corda per corda (tasto e dito, a vuoto, non suonare) e una legenda chiara. La scala intorno all'accordo ora è spenta di default (interruttore "Scala intorno") e non copre più il barré.
+- Nuova logica in `positions.ts` per trovare barré e diteggiatura di ogni forma, verificata su 12 tonalità e 8 tipi di accordo.
+- **Manici coerenti**: le note "speciali" (nota caratteristica dei modi, gradi alterati, relativa minore, eccezione della corda di Si) non sono più marroni ma grigie con l'anello arancio; nel modulo 06 le note del voicing sono grigie come altrove. Didascalie aggiornate.
+
 ### 2026-12-19 · Testi di teoria nei moduli 01–09
 
 - Ogni sezione dei moduli 01–09 ha di nuovo la **spiegazione teorica completa**, presa dal Master Index (sezione "Spiegazione teorica") e dalla prosa del corpus v15, riscritta in modo più chiaro e messa subito sopra il widget che la mette in pratica.
