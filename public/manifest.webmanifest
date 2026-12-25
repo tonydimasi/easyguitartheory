@@ -1,0 +1,17 @@
+{
+  "name": "EasyGuitarTheory · Teoria per Chitarra",
+  "short_name": "GuitarTheory",
+  "description": "Teoria musicale per chitarra, pratica e visiva: manico interattivo, scale, accordi e posizioni.",
+  "lang": "it",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#E9E6E0",
+  "theme_color": "#1D1C1A",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
