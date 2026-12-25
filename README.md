@@ -80,6 +80,17 @@ npm run build
 
 Le voci sono in ordine dalla più recente alla più vecchia. Ogni voce riporta la data e il commit di riferimento.
 
+### 2026-12-25 · Versione mobile da app
+
+Tutte le modifiche valgono solo fino a 760 px di larghezza: il desktop è rimasto identico (verificato al pixel a 1440 e 1024 px).
+
+- **Barra in alto compatta e fissa**: titolo breve, XP e audio.
+- **Barra delle schede in basso**, come in un'app: Moduli (con il codice del modulo aperto), Cerca, Segnalibri, Audio. L'indice laterale sparisce e i moduli si aprono in un **foglio che sale dal basso**. Anche ricerca, segnalibri e impostazioni sono fogli dal basso.
+- **Niente esce più dallo schermo**: i menu a tendina si adattano, i gruppi di controlli vanno a capo, i campi hanno testo a 16 px (iPhone non fa più lo zoom automatico).
+- **Manico**: scorre da solo fino alla posizione scelta, i nomi delle corde restano fissi a sinistra mentre si scorre, c'è un avviso "Scorri il manico".
+- Paginazione a pulsanti pieni, tocchi senza evidenziazioni "appiccicate", spazi per notch e barra di sistema.
+- **Installabile sulla schermata Home** (manifest, icona, colore della barra): si apre a schermo intero come un'app.
+
 ### 2026-12-19 · Accordi suonabili e manici coerenti in tutta l'app
 
 - **Allenatore · Accordi**: la **barra del barré** sul manico, i **numeri delle dita** sui pallini (selettore Dita / Note / Gradi, Dita predefinito), la riga "Come si suona" corda per corda (tasto e dito, a vuoto, non suonare) e una legenda chiara. La scala intorno all'accordo ora è spenta di default (interruttore "Scala intorno") e non copre più il barré.

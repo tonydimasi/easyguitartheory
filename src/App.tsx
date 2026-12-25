@@ -27,6 +27,8 @@ const AppContent: React.FC = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [bookmarksOpen, setBookmarksOpen] = useState(false);
+  // Solo da telefono: il foglio con l'elenco dei moduli, aperto dalla barra in basso.
+  const [modulesOpen, setModulesOpen] = useState(false);
 
   const goModule = useCallback(
     (idx: number, sectionId?: string) => {
@@ -35,6 +37,7 @@ const AppContent: React.FC = () => {
         audioEngine.stopAll();
       }
       setCurModule(clamped);
+      setModulesOpen(false);
       setLastModule(clamped);
       window.setTimeout(() => {
         if (sectionId) {
@@ -64,6 +67,31 @@ const AppContent: React.FC = () => {
   const isBookmarked = state.bookmarks.includes(curModule);
   const prevMeta = curModule > 0 ? MODULES_META[curModule - 1] : null;
   const nextMeta = curModule < MODULES_META.length - 1 ? MODULES_META[curModule + 1] : null;
+
+  const moduleList = (
+    <nav className="nav-list">
+      {MODULES_META.map((mod) => {
+        const isActive = mod.index === curModule;
+        const isDone = state.completedModules.includes(mod.index);
+        return (
+          <button
+            key={mod.code}
+            type="button"
+            className={`nav-btn${isActive ? ' on' : ''}`}
+            onClick={() => goModule(mod.index)}
+          >
+            <span className="nav-code">{mod.code}</span>
+            <span className="nav-txt">{mod.shortTitle}</span>
+            {isDone && (
+              <span className="nav-done-mark" title="Modulo completato">
+                ✓
+              </span>
+            )}
+          </button>
+        );
+      })}
+    </nav>
+  );
 
   const renderActiveModule = () => {
     switch (curModule) {
@@ -96,7 +124,9 @@ const AppContent: React.FC = () => {
     <div>
       <header className="masthead">
         <div className="mh-brand">
-          <h1 className="mh-title">EasyGuitarTheory · Teoria per Chitarra</h1>
+          <h1 className="mh-title">
+            EasyGuitarTheory<span className="mh-title-rest"> · Teoria per Chitarra</span>
+          </h1>
         </div>
 
         <div className="mh-meta">
@@ -109,7 +139,7 @@ const AppContent: React.FC = () => {
 
           <button
             type="button"
-            className="btn-sec dark-surface"
+            className="btn-sec dark-surface mh-desk"
             onClick={() => setBookmarksOpen(true)}
             aria-label="Apri segnalibri"
           >
@@ -119,7 +149,7 @@ const AppContent: React.FC = () => {
 
           <button
             type="button"
-            className="btn-sec dark-surface"
+            className="btn-sec dark-surface mh-desk"
             onClick={() => setSettingsOpen(true)}
             aria-label="Apri impostazioni audio e progressi"
           >
@@ -132,9 +162,10 @@ const AppContent: React.FC = () => {
             className={`btn-sec ${state.audio.soundEnabled ? 'dark-surface' : 'on'}`}
             onClick={toggleSound}
             aria-pressed={!state.audio.soundEnabled}
+            aria-label={state.audio.soundEnabled ? 'Audio attivo: tocca per silenziare' : 'Audio muto: tocca per attivare'}
           >
             <PixelIcon name={state.audio.soundEnabled ? 'volume' : 'mute'} inverted />
-            <span>{state.audio.soundEnabled ? 'AUDIO ON' : 'MUTO'}</span>
+            <span className="mh-lbl">{state.audio.soundEnabled ? 'AUDIO ON' : 'MUTO'}</span>
           </button>
         </div>
       </header>
@@ -151,33 +182,12 @@ const AppContent: React.FC = () => {
 
           <div>
             <p className="nav-group-lbl">Moduli</p>
-            <nav className="nav-list">
-              {MODULES_META.map((mod) => {
-                const isActive = mod.index === curModule;
-                const isDone = state.completedModules.includes(mod.index);
-                return (
-                  <button
-                    key={mod.code}
-                    type="button"
-                    className={`nav-btn${isActive ? ' on' : ''}`}
-                    onClick={() => goModule(mod.index)}
-                  >
-                    <span className="nav-code">{mod.code}</span>
-                    <span className="nav-txt">{mod.shortTitle}</span>
-                    {isDone && (
-                      <span className="nav-done-mark" title="Modulo completato">
-                        ✓
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </nav>
+            {moduleList}
           </div>
         </aside>
 
         <main className="workspace" id="main" tabIndex={-1}>
-          <div className="row" style={{ justifyContent: 'space-between', marginTop: 0, marginBottom: '12px' }}>
+          <div className="row ws-top" style={{ justifyContent: 'space-between', marginTop: 0, marginBottom: '12px' }}>
             <span className="sec-spec tabular-nums">
               Modulo {MODULES_META[curModule].code} di 09 · Progresso completati: {state.completedModules.length}/9
             </span>
@@ -217,6 +227,44 @@ const AppContent: React.FC = () => {
           </nav>
         </main>
       </div>
+
+      {/* Solo da telefono: barra delle schede in basso, come in un'app */}
+      <nav className="tabbar" aria-label="Navigazione principale">
+        <button type="button" className={modulesOpen ? 'on' : ''} onClick={() => setModulesOpen(true)}>
+          <PixelIcon name="playlist" />
+          <span>
+            <b className="tabbar-code">{MODULES_META[curModule].code}</b> Moduli
+          </span>
+        </button>
+        <button type="button" onClick={() => setSearchOpen(true)}>
+          <PixelIcon name="search" />
+          <span>Cerca</span>
+        </button>
+        <button type="button" onClick={() => setBookmarksOpen(true)}>
+          <PixelIcon name="bookmark" />
+          <span>Segnalibri{state.bookmarks.length ? ` (${state.bookmarks.length})` : ''}</span>
+        </button>
+        <button type="button" onClick={() => setSettingsOpen(true)}>
+          <PixelIcon name="settings" />
+          <span>Audio</span>
+        </button>
+      </nav>
+
+      {modulesOpen && (
+        <div className="modal-backdrop" onClick={() => setModulesOpen(false)}>
+          <div className="modal-box sheet-modules" role="dialog" aria-modal="true" aria-label="Moduli" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-head">
+              <p className="nav-group-lbl" style={{ margin: 0 }}>
+                Moduli · completati {state.completedModules.length}/9
+              </p>
+              <button type="button" className="btn-sec" onClick={() => setModulesOpen(false)}>
+                Chiudi
+              </button>
+            </div>
+            {moduleList}
+          </div>
+        </div>
+      )}
 
       <HintModal hintId={hintId} onClose={() => setHintId(null)} />
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} onSelect={goModule} />
