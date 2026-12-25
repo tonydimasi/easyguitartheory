@@ -5,6 +5,7 @@ import { FretHighlightMap, QuizQuestion } from '../../types/music';
 import { Fretboard } from '../music/Fretboard';
 import { QuizRunner } from '../music/QuizRunner';
 import { SongHintsGrid } from '../music/SongHintsGrid';
+import { Lesson } from '../ui/Lesson';
 import { PixelIcon } from '../ui/PixelIcon';
 
 interface Modulo07Props {
@@ -112,8 +113,9 @@ export const Modulo07Modes: React.FC<Modulo07Props> = ({ onOpenHint }) => {
         <div className="sec-head">
           <p className="eyebrow">07.1 · MATRICE DEI 7 MODI</p>
           <h3 className="sec-title">Confronto Modale: Parent Scale vs Parallel Tonic</h3>
-          <p className="sec-spec">Tonica in arancio · Nota caratteristica del modo in ambra · Accordo di riferimento per improvvisazione</p>
+          <p className="sec-spec">Tonica in arancio · Nota caratteristica del modo grigia con l’anello arancio · Accordo di riferimento per improvvisazione</p>
         </div>
+        <Lesson id="m07-1" />
 
         <div className="panel">
           <div className="row" style={{ justifyContent: 'space-between' }}>
@@ -193,6 +195,7 @@ export const Modulo07Modes: React.FC<Modulo07Props> = ({ onOpenHint }) => {
           <p className="eyebrow">07.2 · RIEPILOGO CARATTERE & TENSIONI</p>
           <h3 className="sec-title">Tabella Comparativa dei 7 Modi</h3>
         </div>
+        <Lesson id="m07-2" />
         <div className="table-wrap">
           <table className="gt-table">
             <thead>

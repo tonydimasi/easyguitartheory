@@ -96,11 +96,7 @@ const AppContent: React.FC = () => {
     <div>
       <header className="masthead">
         <div className="mh-brand">
-          <p className="eyebrow">GT · DOCUMENTAZIONE TECNICA · APPLICAZIONE ALLO STRUMENTO</p>
           <h1 className="mh-title">EasyGuitarTheory · Teoria per Chitarra</h1>
-          <p className="mh-sub">
-            Allenatore + Percorso Completo Moduli 01–09 · Manico, Pentagramma, TAB Studio & Sintesi Karplus-Strong
-          </p>
         </div>
 
         <div className="mh-meta">
@@ -154,7 +150,7 @@ const AppContent: React.FC = () => {
           </button>
 
           <div>
-            <p className="nav-group-lbl">Strumenti & Percorso Completo (00–09)</p>
+            <p className="nav-group-lbl">Moduli</p>
             <nav className="nav-list">
               {MODULES_META.map((mod) => {
                 const isActive = mod.index === curModule;
@@ -206,7 +202,7 @@ const AppContent: React.FC = () => {
               onClick={() => prevMeta && goModule(prevMeta.index)}
             >
               <PixelIcon name="back" />
-              <span>{prevMeta ? `${prevMeta.code} · ${prevMeta.shortTitle}` : 'Inizio percorso'}</span>
+              <span>{prevMeta ? `${prevMeta.code} · ${prevMeta.shortTitle}` : 'Inizio'}</span>
             </button>
 
             <button
@@ -215,7 +211,7 @@ const AppContent: React.FC = () => {
               disabled={!nextMeta}
               onClick={() => nextMeta && goModule(nextMeta.index)}
             >
-              <span>{nextMeta ? `${nextMeta.code} · ${nextMeta.shortTitle}` : 'Percorso completato (00–09)'}</span>
+              <span>{nextMeta ? `${nextMeta.code} · ${nextMeta.shortTitle}` : 'Fine dei moduli'}</span>
               <PixelIcon name="forward" />
             </button>
           </nav>

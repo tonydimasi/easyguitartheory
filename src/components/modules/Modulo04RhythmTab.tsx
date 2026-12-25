@@ -5,6 +5,7 @@ import { QuizQuestion } from '../../types/music';
 import { QuizRunner } from '../music/QuizRunner';
 import { SongHintsGrid } from '../music/SongHintsGrid';
 import { TabPlayer } from '../music/TabPlayer';
+import { Lesson } from '../ui/Lesson';
 import { PixelIcon } from '../ui/PixelIcon';
 
 interface Modulo04Props {
@@ -247,6 +248,7 @@ export const Modulo04RhythmTab: React.FC<Modulo04Props> = ({ onOpenHint }) => {
           <h3 className="sec-title">Suddivisione Binaria, Punto di Valore, Legature e Metri (4/4, 3/4, 6/8)</h3>
           <p className="sec-spec">Clock preciso basato su Web Audio · Accenti personalizzabili cliccando ogni battito</p>
         </div>
+        <Lesson id="m04-1" />
         <div className="panel">
           <div className="row" style={{ justifyContent: 'space-between' }}>
             <div className="row" style={{ margin: 0 }}>
@@ -358,6 +360,7 @@ export const Modulo04RhythmTab: React.FC<Modulo04Props> = ({ onOpenHint }) => {
           <h3 className="sec-title">Lettura TAB (6/7/8 Corde) & Interactive Articulation Studio</h3>
           <p className="sec-spec">Playhead sincronizzato · Loop, Step Back/Forward, Editing tasto e articolazione in tempo reale</p>
         </div>
+        <Lesson id="m04-2" />
         <TabPlayer initialPresetId="legato-slide" />
       </section>
 
@@ -368,6 +371,7 @@ export const Modulo04RhythmTab: React.FC<Modulo04Props> = ({ onOpenHint }) => {
           <h3 className="sec-title">Nodi Fisici sulla Corda (12°, 7°, 5° Tasto) e Pinch Harmonics</h3>
           <p className="sec-spec">Onde stazionarie e divisione armonica della lunghezza vibrante</p>
         </div>
+        <Lesson id="m04-3" />
         <div className="panel">
           <div className="row">
             {(

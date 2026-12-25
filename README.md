@@ -80,6 +80,34 @@ npm run build
 
 Le voci sono in ordine dalla più recente alla più vecchia. Ogni voce riporta la data e il commit di riferimento.
 
+### 2026-12-19 · Accordi suonabili e manici coerenti in tutta l'app
+
+- **Allenatore · Accordi**: la **barra del barré** sul manico, i **numeri delle dita** sui pallini (selettore Dita / Note / Gradi, Dita predefinito), la riga "Come si suona" corda per corda (tasto e dito, a vuoto, non suonare) e una legenda chiara. La scala intorno all'accordo ora è spenta di default (interruttore "Scala intorno") e non copre più il barré.
+- Nuova logica in `positions.ts` per trovare barré e diteggiatura di ogni forma, verificata su 12 tonalità e 8 tipi di accordo.
+- **Manici coerenti**: le note "speciali" (nota caratteristica dei modi, gradi alterati, relativa minore, eccezione della corda di Si) non sono più marroni ma grigie con l'anello arancio; nel modulo 06 le note del voicing sono grigie come altrove. Didascalie aggiornate.
+
+### 2026-12-19 · Testi di teoria nei moduli 01–09
+
+- Ogni sezione dei moduli 01–09 ha di nuovo la **spiegazione teorica completa**, presa dal Master Index (sezione "Spiegazione teorica") e dalla prosa del corpus v15, riscritta in modo più chiaro e messa subito sopra il widget che la mette in pratica.
+- Nuovi file: `src/data/lessons.ts` (i testi) e `src/components/ui/Lesson.tsx` (paragrafi, elenchi, formule, tabelle e riquadri).
+- Corrette alcune imprecisioni del testo di partenza: relativa minore di Do (La minore, non Sol/La), scala "zingara minore" (la formula indicata è la bizantina / doppia armonica), scala giapponese (la formula è la scala In, non Hirajoshi), regola delle forme sulla corda di Si.
+
+### 2026-12-19 · Nuovo Allenatore del manico (posizioni tradizionali e CAGED)
+
+- **Allenatore (modulo 00) riscritto** sulle specifiche consolidate (`claude/allenatore-specifiche.md` nel progetto) e sul prototipo conservato in [`docs/prototipi/`](docs/prototipi/):
+  - **Quiz note**: tutte le corde o una sola, solo note naturali, suggerimento a tre livelli (riferimento sul manico, promemoria, risposta), note da ripassare che ripartono con il primo suggerimento.
+  - **Note**: una nota evidenziata su tutto il manico e, toccando una casella, nome, ottava reale, corda e tasto.
+  - **Scale** e **Accordi** mostrati una posizione alla volta. Sistema **Tradizionale** (predefinito: posizione = tasto dell'indice in numeri romani, un dito per tasto, scala dalla tonica più grave alla più acuta, I posizione aperta) oppure **CAGED** (cinque forme con la posizione accanto). Accordi maggiori, minori, 7, Maj7, m7, sus4, diminuiti e aumentati con le forme suonabili e la scala di contorno sfumata.
+  - Note scritte correttamente per tonalità (Mi♭ in Do minore, non Re♯) secondo la notazione scelta nelle impostazioni.
+- Nuovo modulo dati `src/data/positions.ts` con la logica delle posizioni, verificato su tutte le tonalità.
+- **Fretboard**: zona della posizione evidenziata, anelli per la nota di partenza e per le note dell'accordo, stati "in trasparenza", "contorno" e "corda muta".
+- Tolto l'effetto al passaggio del mouse sulle caselle del manico, in tutta l'app.
+- Tolti basso e ukulele dall'Allenatore.
+- **Tipografia uniforme in tutta l'app**: Space Grotesk per testi, titoli, etichette, pulsanti e schede (niente più maiuscolo spaziato); IBM Plex Mono solo per i dati (note sul manico, numeri dei tasti, sigle, codici dei moduli, XP).
+- **Note sul manico**: la tonica resta arancio, le altre note diventano grigio scuro con testo chiaro (non più blu).
+- **Manico con l'estetica del prototipo**: piano unico color pietra, corde e tasti sottili, capotasto marcato, nessuna casella bianca.
+- Intestazione e menu: tolta la dicitura "GT · Documentazione tecnica · Applicazione allo strumento" e i testi riempitivi ("Percorso completo…").
+
 ### 2026-12-17 · Pulizia del template e piccole correzioni
 
 - **Dipendenze:** rimossi i pacchetti non utilizzati dal codice (`@google/genai`, `express`, `dotenv`, `motion`, `lucide-react`, `tsx`, `@types/express`); il pacchetto è stato rinominato da `react-example` a `easyguitartheory` e lo script `clean` ora rimuove solo `dist/`.
